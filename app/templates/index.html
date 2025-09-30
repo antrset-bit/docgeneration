@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Опросник</h2>
+<form action="/submit" method="post" enctype="multipart/form-data">
+  <div class="grid">
+    <label>№ Договора <input name="contract_number"></label>
+    <label>Дата договора <input name="contract_date" type="date"></label>
+    <label>Срок лицензии <input name="period_license"></label>
+    <label>% от дохода <input name="per_income" type="number" step="0.01"></label>
+    <label>Копирайт <input name="copyright"></label>
+    <label>Способы использования <input name="usage_methods"></label>
+    <label>Объекты <input name="objects"></label>
+    <label>Название произведения <input name="track_title" required></label>
+    <label>ISRC <input name="isrc"></label>
+    <label>Альбом <input name="album"></label>
+    <label>Год релиза <input name="release_year"></label>
+    <label>Кол-во правообладателей <input name="holders_count" type="number" min="1"></label>
+    <label>Email клиента <input name="email1" type="email" required></label>
+    <label>Автор (для папки) <input name="author_folder" required></label>
+    <label>Файл трека <input name="track_file" type="file"></label>
+    <label>Обложка <input name="cover_image" type="file"></label>
+  </div>
+  <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Сформированные отчеты</h2>
+<ul>
+{% for f in files %}<li><a href="/download?path={{ f.path }}">{{ f.name }}</a></li>{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head>
+  <meta charset="utf-8"><title>{{ title or 'Contract Service' }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head><body>
+<header>
+  <h1>Contract Service</h1>
+  <nav>
+    <a href="/">Опросник</a>
+    <a href="/contracts">Договоры</a>
+    <a href="/reports">Отчеты</a>
+    <a href="/generated">Сформированные отчеты</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body></html>

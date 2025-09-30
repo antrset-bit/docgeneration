@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Отчеты</h2>
+<form method="post" action="/reports/upload" enctype="multipart/form-data">
+  <label>Excel (Zvonko) <input name="files" type="file" accept=".xlsx" multiple></label>
+  <button type="submit">Загрузить и объединить</button>
+</form>
+
+{% if summary is defined %}
+<h3>Сводка</h3>
+<table>
+  <thead><tr><th>Трек</th><th>ISRC</th><th>Сумма</th></tr></thead>
+  <tbody>
+    {% for row in summary %}
+    <tr {% if row.amount > 5000 %}class="highlight"{% endif %}>
+      <td>{{ row.track_title }}</td>
+      <td>{{ row.isrc }}</td>
+      <td>{{ "%.2f"|format(row.amount) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<form method="post" action="/reports/save">
+  <label>Квартал: <input name="quarter" required></label>
+  <button type="submit">Сохранить отчет</button>
+</form>
+<form method="post" action="/reports/send">
+  <button type="submit">Send (Email)</button>
+</form>
+{% endif %}
+
+<h3>Сохраненные под-вкладки</h3>
+<ul>
+{% for q in quarters %}<li><a href="/reports/view/{{ q }}">{{ q }}</a></li>{% endfor %}
+</ul>
+{% endblock %}

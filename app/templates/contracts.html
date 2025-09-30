@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Договоры</h2>
+<form method="post" action="/contracts/get-contract">
+<table>
+<thead><tr>
+  <th>✔</th><th>№</th><th>Дата</th><th>Срок</th><th>%</th><th>Название</th><th>ISRC</th><th>Лиц</th><th>Email</th><th>Действия</th>
+</tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+  <td><input type="checkbox" name="sel" value="{{ r.id }}"></td>
+  <td>{{ r.contract_number or '' }}</td>
+  <td>{{ r.contract_date or '' }}</td>
+  <td>{{ r.period_license or '' }}</td>
+  <td>{{ r.per_income or '' }}</td>
+  <td>{{ r.track_title or '' }}</td>
+  <td>{{ r.isrc or '' }}</td>
+  <td>{{ r.holders_count or '' }}</td>
+  <td>{{ r.email1 or '' }}</td>
+  <td><a class="btn" href="/contracts/send/{{ r.id }}">Send</a></td>
+</tr>
+{% endfor %}
+</tbody></table>
+<button type="submit">Get Contract</button>
+</form>
+
+<h3>Шаблоны</h3>
+<form method="post" action="/templates/add" enctype="multipart/form-data">
+  <label>Ключ 1 <input name="key1" required></label>
+  <label>Ключ 2 <input name="key2" required></label>
+  <label>DOCX шаблон <input type="file" name="tpl" accept=".docx" required></label>
+  <button type="submit">Добавить шаблон</button>
+</form>
+{% endblock %}
